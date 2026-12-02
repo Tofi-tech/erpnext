@@ -1,0 +1,98 @@
+// Tofi ERP sign-in page.
+// Loaded on website pages through web_include_css; every rule is scoped to the
+// login route so the public website and portal keep their own look.
+
+body[data-path="login"],
+body[data-path="update-password"] {
+	--tofi-panel: #ecedef;
+	--tofi-ink: #1d1d1f;
+	--tofi-lime: #dcf26b;
+	--tofi-line: #e4e4e7;
+
+	background-color: var(--tofi-panel) !important;
+
+	.navbar,
+	.web-footer {
+		display: none;
+	}
+
+	.page-content-wrapper {
+		min-height: 100vh;
+		display: flex;
+		align-items: center;
+	}
+
+	.page-card {
+		max-width: 440px !important;
+		padding: 40px 28px !important;
+		border: 0 !important;
+		border-radius: 28px !important;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+	}
+
+	.page-card-head {
+		.app-logo {
+			width: 56px;
+			height: 56px;
+			border-radius: 16px;
+		}
+
+		h4 {
+			font-size: 26px;
+			font-weight: 600;
+			letter-spacing: -0.02em;
+			color: var(--tofi-ink);
+			margin-top: 18px;
+		}
+	}
+
+	.page-card-body input[type="text"],
+	.page-card-body input[type="email"],
+	.page-card-body input[type="password"] {
+		height: 48px;
+		border-radius: 12px;
+		border: 1px solid var(--tofi-line) !important;
+		background-color: #ffffff !important;
+	}
+
+	.toggle-password {
+		top: 50% !important;
+		right: 14px !important;
+		transform: translateY(-50%);
+		font-weight: 600;
+	}
+
+	.password-field input {
+		padding-right: 56px;
+	}
+
+	.btn-login,
+	.btn-forgot,
+	.btn-primary.btn-login-with-email-link {
+		height: 48px;
+		border-radius: 999px;
+		background-color: var(--tofi-ink);
+		border-color: var(--tofi-ink);
+		font-size: 15px;
+		font-weight: 600;
+	}
+
+	.btn-login-option {
+		height: 44px;
+		border-radius: 999px;
+		background: #ffffff !important;
+		border: 1px solid var(--tofi-line) !important;
+		color: var(--tofi-ink) !important;
+		font-weight: 600;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.page-card-actions a,
+	.forgot-password-message a,
+	.sign-up-message a {
+		color: #4f6300;
+		font-weight: 600;
+	}
+}

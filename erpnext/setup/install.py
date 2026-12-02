@@ -235,7 +235,9 @@ def add_standard_navbar_items():
 
 
 def add_app_name():
-	frappe.db.set_single_value("System Settings", "app_name", "ERPNext")
+	frappe.db.set_single_value("System Settings", "app_name", "Tofi ERP")
+	if frappe.db.get_single_value("Website Settings", "app_name") in (None, "", "Frappe", "ERPNext"):
+		frappe.db.set_single_value("Website Settings", "app_name", "Tofi ERP")
 
 
 def update_roles():
