@@ -1,0 +1,166 @@
+// Tofi ERP theme: kanban, calendar, image view, tree, dashboards and print preview
+
+// ------------------------------------------------------------------ kanban
+
+:root,
+[data-theme="light"] {
+	--kanban-column-bg: var(--tofi-pill);
+	--kanban-card-bg: var(--tofi-card);
+	--kanban-card-hover-bg: var(--tofi-card);
+	--kanban-new-card-bg: var(--tofi-card);
+	--kanban-new-card-hover-bg: var(--tofi-card);
+}
+
+[data-theme="dark"] {
+	--kanban-column-bg: var(--tofi-pill);
+	--kanban-card-bg: var(--tofi-card);
+	--kanban-card-hover-bg: var(--tofi-pill-hover);
+	--kanban-new-card-bg: var(--tofi-card);
+	--kanban-new-card-hover-bg: var(--tofi-pill-hover);
+}
+
+.kanban {
+	// Frappe tints each column with an inline colour; keep columns neutral so the
+	// white cards stand out in both themes
+	.kanban-column {
+		background-color: var(--kanban-column-bg) !important;
+		border-radius: var(--tofi-radius-card);
+		padding: 12px;
+
+		.kanban-column-header .kanban-column-title {
+			font-weight: 600;
+		}
+
+		.add-card {
+			height: 36px;
+			border-radius: 999px;
+			background-color: var(--kanban-new-card-bg);
+			font-weight: 500;
+		}
+	}
+
+	.kanban-card-wrapper .kanban-card {
+		border: 0;
+		border-radius: 16px;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+	}
+}
+
+// ------------------------------------------------------------------ calendar
+
+.fc-theme-standard {
+	background-color: var(--tofi-card);
+	border-radius: var(--tofi-radius-card);
+
+	.fc-scrollgrid {
+		border-radius: 16px;
+		overflow: hidden;
+	}
+
+	th.fc-col-header-cell {
+		background-color: var(--subtle-fg);
+		color: var(--tofi-muted);
+	}
+
+	.fc-day-today {
+		background-color: var(--tofi-lime-soft) !important;
+	}
+
+	.fc-day-today .fc-daygrid-day-number {
+		background: var(--tofi-lime);
+		color: var(--tofi-on-lime);
+		border-radius: 999px;
+		font-weight: 600;
+	}
+
+	.fc-event,
+	.fc-daygrid-event {
+		border-radius: 8px;
+	}
+}
+
+.fc-toolbar .fc-button,
+.fc-dayGridMonth-button,
+.fc-dayGridWeek-button,
+.fc-dayGridDay-button,
+.fc-today-button {
+	height: 34px;
+	box-shadow: none !important;
+}
+
+// Month / Week / Day becomes one segmented pill
+.fc-dayGridMonth-button {
+	border-top-left-radius: 999px !important;
+	border-bottom-left-radius: 999px !important;
+}
+
+.fc-dayGridDay-button {
+	border-top-right-radius: 999px !important;
+	border-bottom-right-radius: 999px !important;
+}
+
+.fc-today-button,
+.fc-prev-button,
+.fc-next-button {
+	border-radius: 999px !important;
+}
+
+.fc-button-active {
+	background: var(--tofi-ink) !important;
+	color: var(--tofi-panel) !important;
+}
+
+// ------------------------------------------------------------------ image view
+
+.image-view .image-view-container .image-view-item {
+	background-color: var(--tofi-card);
+	border-radius: 16px;
+	padding: 8px;
+
+	.image-view-body,
+	.image-field {
+		border-radius: 12px;
+		overflow: hidden;
+		background-color: var(--subtle-fg);
+	}
+}
+
+// ------------------------------------------------------------------ tree view
+
+.tree {
+	.tree-link.active,
+	.tree-label.active {
+		color: var(--tofi-ink);
+		font-weight: 600;
+	}
+
+	.tree-node.selected > .tree-link,
+	.tree-link.selected {
+		background-color: var(--tofi-lime-soft);
+		border-radius: 10px;
+	}
+}
+
+// ------------------------------------------------------------------ dashboard view
+
+.dashboard-view,
+#page-dashboard-view {
+	.widget-group .widget,
+	.dashboard-widget-box,
+	.number-widget-box {
+		border: 0 !important;
+	}
+}
+
+// ------------------------------------------------------------------ print preview
+
+.print-preview-wrapper,
+.print-preview-sidebar {
+	background: transparent;
+}
+
+.print-preview .print-format,
+.print-format-gutter .print-format {
+	border-radius: 16px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+}

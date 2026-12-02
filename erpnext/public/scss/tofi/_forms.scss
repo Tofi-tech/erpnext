@@ -1,0 +1,79 @@
+// Tofi ERP theme: forms, tabs, sections and child tables
+
+// ---------------------------------------------------------------- forms
+
+.form-tabs-list {
+	background-color: var(--tofi-pill);
+	border-bottom: 0;
+	border-radius: var(--tofi-radius-card) var(--tofi-radius-card) 0 0;
+
+	.form-tabs .nav-item .nav-link {
+		background-color: transparent;
+		color: var(--tofi-muted);
+
+		&.active {
+			color: var(--tofi-ink);
+			font-weight: 600;
+		}
+	}
+}
+
+.form-section .section-head,
+.form-section .form-section-heading {
+	font-weight: 600;
+}
+
+.form-grid {
+	border-radius: 16px;
+}
+
+.form-grid .grid-heading-row {
+	background-color: var(--subtle-fg);
+}
+
+// child table toolbar and row editor
+.form-grid-container .grid-footer .btn,
+.form-grid-container .grid-buttons .btn,
+.grid-form-heading .btn,
+.grid-row-open .grid-form-heading .btn {
+	border-radius: 999px;
+	padding-inline: 12px;
+}
+
+.grid-row-open {
+	border-radius: var(--tofi-radius-card);
+	overflow: hidden;
+}
+
+// comments and activity under a form
+.comment-box .comment-input-container,
+.comment-box .ql-container,
+.comment-box .frappe-control .ql-editor {
+	border-radius: 16px;
+}
+
+.timeline-actions .btn,
+.new-timeline .timeline-actions .btn,
+.comment-box .btn-comment {
+	border-radius: 999px;
+}
+
+.timeline-dot {
+	background-color: var(--tofi-card);
+}
+
+// right-hand form sidebar
+.form-sidebar {
+	.sidebar-image-section .sidebar-standard-image .standard-image {
+		border-radius: 20px;
+	}
+
+	.sidebar-label {
+		color: var(--tofi-muted);
+	}
+}
+
+// collapsible section headings
+.form-section .section-head.collapsible {
+	color: var(--tofi-ink);
+}

@@ -1,0 +1,47 @@
+// Tofi ERP theme: buttons
+
+.page-actions .btn,
+.page-head .btn,
+.form-inner-toolbar .btn {
+	height: 36px;
+	border-radius: 999px;
+	padding: 0 14px;
+}
+
+.page-actions .btn.icon-btn,
+.page-head .btn.icon-btn {
+	width: 36px;
+	padding: 0;
+	justify-content: center;
+}
+
+.btn.btn-primary {
+	background-color: var(--tofi-ink);
+	border-color: var(--tofi-ink);
+	color: var(--tofi-panel);
+
+	&:hover,
+	&:focus {
+		background-color: #000000;
+		color: #ffffff;
+	}
+}
+
+[data-theme="dark"] .btn.btn-primary {
+	background-color: var(--tofi-lime);
+	border-color: var(--tofi-lime);
+	color: var(--tofi-on-lime);
+
+	&:hover,
+	&:focus {
+		background-color: #e7f78e;
+		color: var(--tofi-on-lime);
+	}
+}
+
+.btn.btn-default,
+.btn.btn-secondary {
+	background-color: var(--tofi-card);
+	border: 1px solid var(--tofi-line);
+	box-shadow: none;
+}

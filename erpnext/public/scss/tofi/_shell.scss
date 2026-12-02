@@ -1,0 +1,238 @@
+// Tofi ERP theme: app panel, sidebar, page head, app launcher
+
+html,
+body,
+.main-section {
+	background-color: var(--tofi-panel);
+}
+
+// ---------------------------------------------------------------- sidebar
+
+.body-sidebar {
+	background: var(--tofi-panel);
+	border-right: 0;
+	padding: 14px 10px 12px 14px;
+	gap: 16px;
+
+	.body-sidebar-top {
+		gap: 0;
+	}
+
+	.sidebar-header {
+		height: 56px;
+		padding: 8px 6px 14px;
+
+		.header-logo,
+		.header-logo-container {
+			width: 38px;
+			height: 38px;
+			border-radius: 12px;
+		}
+
+		.header-title {
+			font-size: 17px;
+			font-weight: 600;
+			color: var(--tofi-ink);
+		}
+	}
+
+	// every real link becomes a pill
+	.standard-sidebar-item:has(> a.item-anchor) {
+		background: var(--tofi-pill);
+		border-radius: var(--tofi-radius-pill);
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+		margin-bottom: 8px;
+		transition: background-color 0.15s ease;
+
+		.item-anchor {
+			height: 44px;
+			padding-left: 6px;
+			color: var(--tofi-ink);
+		}
+
+		.sidebar-item-label {
+			font-size: 14px;
+			font-weight: 500;
+		}
+
+		.sidebar-item-icon {
+			color: var(--tofi-ink);
+			--icon-stroke: var(--tofi-ink);
+		}
+	}
+
+	// nested items inside a section stay light so the list does not get heavy
+	.standard-sidebar-item.indent:has(> a.item-anchor) {
+		background: transparent;
+		box-shadow: none;
+		margin-bottom: 2px;
+
+		.item-anchor {
+			height: 36px;
+		}
+	}
+
+	.standard-sidebar-item:not(.active-sidebar):has(a:not(.section-break)):hover {
+		background-color: var(--tofi-pill-hover);
+		border-radius: var(--tofi-radius-pill);
+	}
+
+	.standard-sidebar-item.active-sidebar,
+	.standard-sidebar-item.active-sidebar:has(> a.item-anchor),
+	.standard-sidebar-item.indent.active-sidebar:has(> a.item-anchor) {
+		background: var(--tofi-lime);
+		box-shadow: none;
+		border-radius: var(--tofi-radius-pill);
+
+		.item-anchor,
+		.sidebar-item-label {
+			color: var(--tofi-on-lime);
+			font-weight: 600;
+		}
+
+		.sidebar-item-icon,
+		.sidebar-item-icon svg {
+			color: var(--tofi-on-lime);
+			--icon-stroke: var(--tofi-on-lime);
+		}
+	}
+
+	.section-break {
+		margin-top: 10px;
+
+		.sidebar-item-label {
+			font-size: 11px;
+			font-weight: 600;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--tofi-muted);
+		}
+	}
+
+	.divider {
+		border-top-color: var(--tofi-line);
+	}
+
+	.collapse-sidebar-link {
+		height: 40px;
+		padding: 0 10px;
+		border-radius: var(--tofi-radius-pill);
+		color: var(--tofi-muted);
+
+		&:hover {
+			background: var(--tofi-pill-hover);
+		}
+	}
+
+	.dropdown-navbar-user > .nav-link {
+		background: var(--tofi-pill);
+		border-radius: var(--tofi-radius-pill);
+		padding: 0 10px;
+		height: 52px !important;
+	}
+}
+
+// ---------------------------------------------------------------- page head
+
+.page-head {
+	background: var(--tofi-panel);
+	border-bottom: 0;
+
+	.page-head-content {
+		height: var(--page-head-height);
+		padding: 12px 0;
+	}
+
+	.page-title .title-area .title-text,
+	.page-title .title-text {
+		font-size: 24px;
+		font-weight: 600;
+		letter-spacing: -0.02em;
+		color: var(--tofi-ink);
+	}
+}
+
+// ---------------------------------------------------------------- app launcher (/desk)
+
+header.navbar.navbar-container {
+	background: var(--tofi-panel);
+	border-bottom: 0;
+	height: 64px;
+
+	.navbar-home img {
+		width: 38px;
+		height: 38px;
+		border-radius: 12px;
+	}
+
+	.search-bar,
+	.search-bar .awesomplete input,
+	.search-bar input {
+		border-radius: 999px;
+	}
+
+	.search-bar input {
+		background: var(--tofi-pill);
+		height: 40px;
+	}
+}
+
+// ---------------------------------------------------------------- phones
+
+@media (max-width: 991px) {
+	.body-sidebar-container.expanded .body-sidebar {
+		background: var(--tofi-panel);
+		box-shadow: var(--shadow-xl);
+	}
+}
+
+// keep page-head buttons compact on phones so titles and actions fit
+@media (max-width: 767px) {
+	.page-actions .btn,
+	.page-head .btn {
+		height: 32px;
+		padding: 0 10px;
+	}
+
+	.page-actions .btn.icon-btn,
+	.page-head .btn.icon-btn {
+		width: 32px;
+	}
+
+	.page-head .page-title .title-text {
+		font-size: 20px;
+	}
+
+	// let a long title shorten with an ellipsis instead of pushing buttons off screen
+	.page-head .page-head-content {
+		flex-wrap: nowrap;
+	}
+
+	.page-head .page-title {
+		min-width: 0;
+		flex: 1 1 auto;
+		overflow: hidden;
+	}
+
+	.page-head .page-title .title-area,
+	.page-head .page-title .title-text {
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+	}
+
+	.page-head .page-actions {
+		flex: 0 0 auto;
+		max-width: none;
+
+		.btn {
+			margin-left: 6px;
+		}
+	}
+
+	.layout-main-section.frappe-card,
+	.std-form-layout > .form-layout > .form-page {
+		border-radius: 20px;
+	}
+}

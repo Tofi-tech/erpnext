@@ -1,0 +1,20 @@
+// Tofi ERP theme: point of sale
+
+// ---------------------------------------------------------------- point of sale
+
+.point-of-sale-app {
+	.item-selector-wrapper .items-container .item-wrapper,
+	.customer-cart-container .cart-container,
+	.item-details-container,
+	.payment-container {
+		border-radius: var(--tofi-radius-card);
+	}
+
+	.checkout-btn,
+	.submit-order-btn {
+		background-color: var(--tofi-lime) !important;
+		color: var(--tofi-on-lime) !important;
+		border-radius: 999px !important;
+		font-weight: 600;
+	}
+}

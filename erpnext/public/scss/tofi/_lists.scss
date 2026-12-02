@@ -1,0 +1,166 @@
+// Tofi ERP theme: list view, filters, status text
+
+// ---------------------------------------------------------------- lists
+
+.frappe-list {
+	.list-row-head {
+		background-color: var(--subtle-fg);
+		border-radius: 999px;
+		margin: 10px 10px 4px;
+		padding-inline: 14px;
+		font-weight: 500;
+
+		.level-right {
+			background-color: var(--subtle-fg);
+			border-radius: 0 999px 999px 0;
+		}
+	}
+
+	.list-row {
+		padding-inline: 14px;
+	}
+
+	.list-row-container {
+		border-color: var(--tofi-line);
+	}
+}
+
+// filter bar under the page head becomes a pill toolbar
+.page-form {
+	background-color: var(--tofi-pill);
+	border-radius: var(--tofi-radius-card) var(--tofi-radius-card) 0 0;
+	padding: 10px 14px;
+}
+
+.standard-filter-section .form-control,
+.page-form .form-control {
+	border-radius: 12px;
+	background: var(--tofi-card);
+	border: 1px solid var(--tofi-line);
+}
+
+// status pills read as coloured text, like the mockups
+.list-row .indicator-pill,
+.frappe-list .indicator-pill {
+	background: transparent !important;
+	padding-inline: 0;
+	font-weight: 600;
+
+	&::before {
+		display: none;
+	}
+}
+
+// in dark mode the "text on colour" tokens are meant for a filled pill,
+// so give the bare status words their own readable colours
+[data-theme="dark"] {
+	.list-row .indicator-pill,
+	.frappe-list .indicator-pill {
+		&.red {
+			color: #f97066 !important;
+		}
+		&.green {
+			color: #47cd89 !important;
+		}
+		&.orange,
+		&.yellow {
+			color: #fdb022 !important;
+		}
+		&.blue,
+		&.light-blue,
+		&.cyan {
+			color: #53b1fd !important;
+		}
+		&.purple,
+		&.pink {
+			color: #d6a4f8 !important;
+		}
+		&.gray,
+		&.grey,
+		&.darkgrey {
+			color: #a1a1aa !important;
+		}
+	}
+}
+
+// page-size pager (20 / 100 / 500 / 2500) becomes a pill group
+.list-paging-area,
+.footnote-area {
+	border-top: 0;
+
+	.btn-group {
+		border: 0;
+		border-radius: 999px;
+		background-color: var(--tofi-card);
+		padding: 3px;
+		gap: 2px;
+
+		.btn-paging {
+			border: 0 !important;
+			border-radius: 999px !important;
+			background-color: transparent;
+			height: 30px;
+			padding-inline: 12px;
+		}
+
+		.btn-paging.btn-info {
+			background-color: var(--tofi-ink);
+			color: var(--tofi-panel);
+		}
+	}
+
+	.btn-more,
+	.btn-load-more {
+		border-radius: 999px;
+	}
+}
+
+// filter and sort popovers
+.filter-popover,
+.sort-selector .dropdown-menu {
+	border-radius: 20px;
+	border: 0;
+	box-shadow: var(--shadow-lg);
+}
+
+.filter-popover .filter-box .filter-field .form-control,
+.filter-popover .filter-box .form-control {
+	border-radius: 10px;
+}
+
+.filter-popover .filter-action-buttons .btn {
+	border-radius: 999px;
+}
+
+// filter / sort buttons in the toolbar
+.filter-selector .btn,
+.sort-selector .btn,
+.page-form .btn {
+	border-radius: 999px;
+}
+
+.filter-selector .btn-group > .btn:first-child:not(:last-child),
+.sort-selector .btn-group > .btn:first-child:not(:last-child) {
+	border-radius: 999px 0 0 999px;
+}
+
+.filter-selector .btn-group > .btn:last-child:not(:first-child),
+.sort-selector .btn-group > .btn:last-child:not(:first-child) {
+	border-radius: 0 999px 999px 0;
+}
+
+// group-by sidebar counts and list row hover
+.frappe-list .list-row-container:hover .list-row,
+.frappe-list .list-row:hover {
+	background-color: var(--subtle-fg);
+}
+
+.frappe-list .list-row-container:hover {
+	border-radius: 14px;
+}
+
+// empty list state
+.frappe-list .no-result .btn-new-doc,
+.msg-box .btn-new-doc {
+	border-radius: 999px;
+}

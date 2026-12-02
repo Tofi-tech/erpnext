@@ -1,0 +1,112 @@
+// Tofi ERP theme: cards, workspace widgets and charts
+
+// ---------------------------------------------------------------- cards
+
+.layout-main-section.frappe-card,
+.frappe-card,
+.std-form-layout > .form-layout > .form-page,
+.report-wrapper,
+.widget {
+	border-radius: var(--tofi-radius-card);
+}
+
+.layout-main-section.frappe-card,
+.std-form-layout > .form-layout > .form-page {
+	background-color: var(--tofi-card);
+}
+
+.widget {
+	padding: 14px 16px;
+	border: 0;
+
+	&.border {
+		border: 0 !important;
+	}
+
+	.widget-head .widget-label .widget-title {
+		font-size: 15px;
+		font-weight: 600;
+	}
+}
+
+// the first number card on a workspace is the highlight, like the mockups.
+// Workspace blocks are siblings (.ce-block), so: light up every number card,
+// then put back the normal card colour on every one that comes after the first.
+.ce-block .widget.number-widget-box {
+	background: var(--tofi-lime);
+
+	.widget-title,
+	.number,
+	.widget-head {
+		color: var(--tofi-on-lime) !important;
+	}
+}
+
+.ce-block:has(.number-widget-box) ~ .ce-block .widget.number-widget-box {
+	background: var(--tofi-card);
+
+	.widget-title,
+	.widget-head,
+	.number {
+		color: var(--tofi-ink) !important;
+	}
+}
+
+.widget.shortcut-widget-box,
+.widget.links-widget-box,
+.widget.number-widget-box,
+.widget.chart-widget-box,
+.widget.quick-list-widget-box,
+.widget.onboarding-widget-box {
+	border-radius: var(--tofi-radius-card);
+}
+
+.widget .number {
+	font-size: 26px;
+	font-weight: 600;
+	letter-spacing: -0.01em;
+}
+
+// ---------------------------------------------------------------- workspaces
+
+// workspace widgets float on the grey panel as white cards
+body[data-route^="Workspaces"] {
+	.layout-main-section,
+	.layout-main-section.frappe-card {
+		background: transparent;
+	}
+
+	.widget {
+		border: 0 !important;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
+	}
+
+	.widget-group-title,
+	.ce-header {
+		color: var(--tofi-ink);
+		font-weight: 600;
+	}
+}
+
+.chart-container:not(:has(.dataset-1)) {
+	.dataset-bars.dataset-0 rect {
+		fill: var(--tofi-chart) !important;
+	}
+
+	.dataset-line.dataset-0 .line-graph-path {
+		stroke: var(--tofi-chart) !important;
+	}
+
+	.dataset-line.dataset-0 circle {
+		fill: var(--tofi-chart) !important;
+	}
+
+	.dataset-line.dataset-0 .region-fill {
+		fill: var(--tofi-chart-area) !important;
+		fill-opacity: 0.35;
+	}
+
+	.legend-dot {
+		background-color: var(--tofi-chart) !important;
+	}
+}

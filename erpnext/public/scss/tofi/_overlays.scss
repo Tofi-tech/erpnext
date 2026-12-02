@@ -1,0 +1,80 @@
+// Tofi ERP theme: dialogs, dropdowns, toasts and popovers
+
+// ---------------------------------------------------------------- dialogs and menus
+
+.modal-content {
+	border-radius: var(--tofi-radius-card);
+	overflow: hidden;
+
+	.modal-footer .btn,
+	.modal-header .btn:not(.btn-modal-close) {
+		border-radius: 999px;
+		padding-inline: 14px;
+	}
+}
+
+.dropdown-menu {
+	border-radius: 16px;
+	padding: 6px;
+
+	.dropdown-item {
+		border-radius: 10px;
+	}
+}
+
+// awesomebar / search dialog
+.search-dialog .modal-content,
+.modal.search-dialog .modal-content {
+	border-radius: var(--tofi-radius-card);
+}
+
+// toasts
+#alert-container .desk-alert {
+	border-radius: 16px;
+	box-shadow: var(--shadow-lg);
+	border: 0;
+}
+
+// notifications drawer next to the sidebar
+.body-sidebar .dropdown-notifications,
+.dropdown-notifications {
+	border-radius: 0 var(--tofi-radius-card) var(--tofi-radius-card) 0;
+	box-shadow: var(--shadow-xl);
+	overflow: hidden;
+	border: 0;
+
+	.notifications-list {
+		border-radius: var(--tofi-radius-card);
+		box-shadow: var(--shadow-xl);
+		overflow: hidden;
+	}
+
+	.notification-item-tabs .notifications-category.active {
+		color: var(--tofi-ink);
+		font-weight: 600;
+	}
+
+	.recent-item.notification-item {
+		border-radius: 14px;
+	}
+}
+
+// popovers and tooltips
+.popover {
+	border-radius: 16px;
+	border: 0;
+	box-shadow: var(--shadow-lg);
+}
+
+.tooltip .tooltip-inner {
+	border-radius: 8px;
+}
+
+// msgprint / confirm dialogs keep a clear primary button
+.modal .modal-footer .btn-primary {
+	min-width: 80px;
+}
+
+.modal-backdrop.show {
+	opacity: 0.35;
+}

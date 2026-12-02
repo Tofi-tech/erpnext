@@ -1,0 +1,71 @@
+// Tofi ERP theme: colour, radius and size tokens, mapped onto Frappe's own variables
+
+:root,
+[data-theme="light"] {
+	--tofi-panel: #ecedef;
+	--tofi-pill: #f7f7f8;
+	--tofi-pill-hover: #ffffff;
+	--tofi-card: #ffffff;
+	--tofi-lime: #dcf26b;
+	--tofi-lime-soft: #f1fac4;
+	--tofi-ink: #1d1d1f;
+	--tofi-muted: #52525b;
+	--tofi-line: #e4e4e7;
+	--tofi-on-lime: #1d1d1f;
+	--tofi-radius-card: 24px;
+	--tofi-radius-pill: 16px;
+
+	// Frappe tokens
+	--bg-color: var(--tofi-panel);
+	--surface-menu-bar: var(--tofi-panel);
+	--sidebar-hover-color: var(--tofi-pill-hover);
+	--sidebar-active-color: var(--tofi-lime);
+	--sidebar-border-color: transparent;
+	--sidebar-width: 236px;
+	--card-bg: var(--tofi-card);
+	--fg-color: var(--tofi-card);
+	--subtle-fg: #f1f1f3;
+	--border-color: var(--tofi-line);
+	--btn-primary: var(--tofi-ink);
+	--primary-color: var(--tofi-ink);
+	--page-head-height: 64px;
+	--list-row-height: 40px;
+}
+
+[data-theme="dark"] {
+	--tofi-panel: #111113;
+	--tofi-pill: #1c1c1f;
+	--tofi-pill-hover: #26262a;
+	--tofi-card: #19191c;
+	--tofi-lime: #dcf26b;
+	--tofi-lime-soft: #2a3010;
+	--tofi-ink: #f4f4f5;
+	--tofi-muted: #a1a1aa;
+	--tofi-line: #2c2c31;
+	--tofi-on-lime: #1d1d1f;
+
+	--bg-color: var(--tofi-panel);
+	--surface-menu-bar: var(--tofi-panel);
+	--sidebar-hover-color: var(--tofi-pill-hover);
+	--sidebar-active-color: var(--tofi-lime);
+	--sidebar-border-color: transparent;
+	--card-bg: var(--tofi-card);
+	--fg-color: var(--tofi-card);
+	--subtle-fg: #222226;
+	--border-color: var(--tofi-line);
+}
+
+// Single-series charts take the Tofi colours: ink bars and lines with a lime area
+// (lime bars in dark mode). Charts with several series keep their own palette so
+// their legend still matches. frappe-charts writes colours as inline styles,
+// hence !important.
+:root,
+[data-theme="light"] {
+	--tofi-chart: var(--tofi-ink);
+	--tofi-chart-area: var(--tofi-lime);
+}
+
+[data-theme="dark"] {
+	--tofi-chart: var(--tofi-lime);
+	--tofi-chart-area: var(--tofi-lime);
+}

@@ -1,0 +1,71 @@
+// Tofi ERP theme: data tables (report view, query reports) and report pages
+
+// every data table sits in a white rounded card with a soft header row
+.report-wrapper,
+.frappe-list .result .datatable,
+.layout-main-section .datatable {
+	background-color: var(--tofi-card);
+	border-radius: var(--tofi-radius-card);
+}
+
+.report-wrapper {
+	padding: 10px 12px 4px;
+	overflow: hidden;
+}
+
+.datatable {
+	--dt-border-color: var(--tofi-line);
+
+	.dt-header .dt-row-header,
+	.dt-header .dt-row-header .dt-cell {
+		background-color: var(--subtle-fg);
+	}
+
+	.dt-cell--header .dt-cell__content {
+		font-weight: 500;
+		color: var(--tofi-ink);
+	}
+
+	.dt-row[data-is-filter] .dt-cell .dt-filter {
+		border-radius: 999px;
+		background-color: var(--subtle-fg);
+		border: 0;
+	}
+
+	.dt-row-totalRow .dt-cell {
+		background-color: var(--tofi-lime-soft);
+		font-weight: 600;
+	}
+
+	.dt-cell--highlight,
+	.dt-row--highlight .dt-cell {
+		background-color: var(--tofi-lime-soft);
+	}
+}
+
+// query report page: chart and table get their own cards
+#page-query-report {
+	.chart-wrapper,
+	.report-summary {
+		background-color: var(--tofi-card);
+		border-radius: var(--tofi-radius-card);
+		padding: 14px 16px;
+		margin-bottom: 14px;
+		border: 0;
+	}
+
+	.report-summary .summary-item .summary-value {
+		font-weight: 600;
+	}
+
+	.page-form {
+		border-radius: var(--tofi-radius-card);
+		margin-bottom: 14px;
+	}
+}
+
+// footnote under tables ("For comparison, use >5 …")
+.report-footer,
+.footnote-area {
+	color: var(--tofi-muted);
+}
