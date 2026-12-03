@@ -1,0 +1,616 @@
+// Tofi ERP theme: motion
+//
+// Short, quiet animations that make the app feel responsive:
+// pages and cards rise in, rows and widgets appear one after another,
+// menus and dialogs grow from where they open, buttons and cards answer
+// hover and press, chart bars grow from the axis.
+//
+// Rules of thumb used here:
+// - entrances 180–320ms, hovers 150ms, nothing loops
+// - only opacity and the translate / scale / rotate properties are animated, so the
+//   browser can keep it smooth. They are separate from `transform`, which Frappe and
+//   Popper use to position menus and popovers, so nothing jumps out of place
+// - entrance animations leave nothing behind when they end (fill-mode: backwards)
+// - everything is off for people who ask their system for reduced motion
+
+:root {
+	--tofi-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+	--tofi-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+	--tofi-fast: 150ms;
+	--tofi-base: 240ms;
+	--tofi-slow: 320ms;
+	--tofi-stagger: 35ms;
+}
+
+@keyframes tofi-rise {
+	from {
+		opacity: 0;
+		translate: 0 10px;
+	}
+	to {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+@keyframes tofi-fade {
+	from {
+		opacity: 0;
+	}
+	to {
+		opacity: 1;
+	}
+}
+
+@keyframes tofi-pop {
+	from {
+		opacity: 0;
+		translate: 0 -4px;
+		scale: 0.96;
+	}
+	to {
+		opacity: 1;
+		translate: none;
+		scale: none;
+	}
+}
+
+@keyframes tofi-dialog-in {
+	from {
+		opacity: 0;
+		translate: 0 14px;
+		scale: 0.97;
+	}
+	to {
+		opacity: 1;
+		translate: none;
+		scale: none;
+	}
+}
+
+@keyframes tofi-slide-right {
+	from {
+		opacity: 0;
+		translate: -16px 0;
+	}
+	to {
+		opacity: 1;
+		translate: none;
+	}
+}
+
+@keyframes tofi-grow-y {
+	from {
+		scale: 1 0;
+	}
+	to {
+		scale: 1 1;
+	}
+}
+
+@keyframes tofi-lime-pulse {
+	0% {
+		box-shadow: 0 0 0 0 rgba(220, 242, 107, 0.7);
+	}
+	100% {
+		box-shadow: 0 0 0 10px rgba(220, 242, 107, 0);
+	}
+}
+
+@keyframes tofi-shimmer {
+	from {
+		background-position: -200% 0;
+	}
+	to {
+		background-position: 200% 0;
+	}
+}
+
+// staggered entrance for the first dozen children of a container
+@mixin tofi-stagger($child, $count: 12) {
+	#{$child} {
+		animation: tofi-rise var(--tofi-slow) var(--tofi-ease-out) backwards;
+	}
+
+	@for $i from 1 through $count {
+		#{$child}:nth-child(#{$i}) {
+			animation-delay: calc(var(--tofi-stagger) * #{$i - 1});
+		}
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	// ------------------------------------------------------------ pages
+
+	// Frappe swaps pages by toggling display, which restarts the animation
+	.page-container {
+		animation: tofi-rise var(--tofi-base) var(--tofi-ease-out) backwards;
+	}
+
+	.page-head .page-title .title-text {
+		animation: tofi-fade var(--tofi-slow) ease-out backwards;
+	}
+
+	// ------------------------------------------------------------ sidebar
+
+	.body-sidebar .standard-sidebar-item:has(> a.item-anchor) {
+		transition:
+			background-color var(--tofi-fast) ease,
+			translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+			box-shadow var(--tofi-fast) ease;
+
+		&:hover {
+			translate: 3px 0;
+		}
+
+		&:active {
+			translate: 3px 0;
+			scale: 0.98;
+		}
+
+		.sidebar-item-icon {
+			transition:
+			scale var(--tofi-fast) var(--tofi-ease-spring),
+			rotate var(--tofi-fast) var(--tofi-ease-spring);
+		}
+
+		&:hover .sidebar-item-icon {
+			scale: 1.1;
+		}
+	}
+
+	// the lime pill springs in when a new page becomes active
+	.body-sidebar .standard-sidebar-item.active-sidebar {
+		animation:
+			tofi-pop var(--tofi-base) var(--tofi-ease-spring) backwards,
+			tofi-lime-pulse 600ms ease-out 1;
+	}
+
+	.body-sidebar-container.expanded .body-sidebar {
+		animation: tofi-slide-right var(--tofi-base) var(--tofi-ease-out) backwards;
+	}
+
+	// ------------------------------------------------------------ buttons
+
+	.btn {
+		transition:
+			background-color var(--tofi-fast) ease,
+			border-color var(--tofi-fast) ease,
+			color var(--tofi-fast) ease,
+			box-shadow var(--tofi-fast) ease,
+			translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out);
+
+		&:active:not(:disabled) {
+			scale: 0.96;
+		}
+	}
+
+	.btn.btn-primary:hover:not(:disabled) {
+		translate: 0 -1px;
+		box-shadow: 0 6px 16px -6px rgba(29, 29, 31, 0.45);
+	}
+
+	[data-theme="dark"] .btn.btn-primary:hover:not(:disabled) {
+		box-shadow: 0 6px 18px -6px rgba(220, 242, 107, 0.45);
+	}
+
+	.btn .icon,
+	.btn svg {
+		transition:
+			scale var(--tofi-fast) var(--tofi-ease-spring),
+			rotate var(--tofi-fast) var(--tofi-ease-spring);
+	}
+
+	.btn:hover .icon,
+	.btn:hover svg {
+		scale: 1.08;
+	}
+
+	// refresh button spins once on click
+	.btn[data-label="Refresh"]:active svg,
+	.btn.btn-reload:active svg {
+		rotate: 180deg;
+		transition-duration: 300ms;
+	}
+
+	// ------------------------------------------------------------ cards and workspaces
+
+	@include tofi-stagger(".codex-editor__redactor > .ce-block", 16);
+
+	.widget {
+		transition:
+			translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+			box-shadow var(--tofi-fast) ease;
+	}
+
+	.widget.number-widget-box:hover,
+	.widget.shortcut-widget-box:hover,
+	.widget.links-widget-box:hover,
+	.widget.chart-widget-box:hover,
+	.widget.quick-list-widget-box:hover {
+		translate: 0 -3px;
+		box-shadow: 0 12px 24px -12px rgba(16, 24, 40, 0.18);
+	}
+
+	.widget .number {
+		animation: tofi-pop var(--tofi-slow) var(--tofi-ease-spring) 120ms backwards;
+	}
+
+	.links-widget-box .link-item {
+		transition:
+			translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+			color var(--tofi-fast) ease;
+
+		&:hover {
+			translate: 3px 0;
+		}
+	}
+
+	// chart bars grow from the axis, lines fade in
+	.chart-container .dataset-bars rect {
+		transform-box: fill-box;
+		transform-origin: bottom;
+		animation: tofi-grow-y 520ms var(--tofi-ease-out) backwards;
+	}
+
+	@for $i from 1 through 12 {
+		.chart-container .dataset-bars rect:nth-of-type(#{$i}) {
+			animation-delay: calc(25ms * #{$i - 1});
+		}
+	}
+
+	.chart-container .dataset-line,
+	.chart-container .region-fill {
+		animation: tofi-fade 600ms ease-out backwards;
+	}
+
+	// ------------------------------------------------------------ lists and reports
+
+	.frappe-list .result {
+		@include tofi-stagger(".list-row-container", 14);
+	}
+
+	.frappe-list .list-row,
+	.frappe-list .list-row-container {
+		transition: background-color var(--tofi-fast) ease;
+	}
+
+	.frappe-list .list-row-container .list-row-activity .like-action,
+	.frappe-list .list-row-container .comment-count {
+		transition:
+			scale var(--tofi-fast) var(--tofi-ease-spring),
+			rotate var(--tofi-fast) var(--tofi-ease-spring);
+	}
+
+	.frappe-list .list-row-container:hover .like-action {
+		scale: 1.15;
+	}
+
+	// liked heart pops
+	.like-action.liked use,
+	.like-action .liked {
+		animation: tofi-pop var(--tofi-base) var(--tofi-ease-spring);
+	}
+
+	.report-wrapper,
+	.frappe-list .result .datatable,
+	#page-query-report .chart-wrapper,
+	#page-query-report .report-summary {
+		animation: tofi-rise var(--tofi-slow) var(--tofi-ease-out) backwards;
+	}
+
+	#page-query-report .report-wrapper {
+		animation-delay: 80ms;
+	}
+
+	.list-paging-area .btn-paging {
+		transition:
+			background-color var(--tofi-fast) ease,
+			color var(--tofi-fast) ease;
+	}
+
+	// loading placeholders shimmer instead of blinking
+	.list-skeleton .list-row-col,
+	.skeleton-card,
+	.widget.skeleton .widget-body {
+		animation: none;
+		background: linear-gradient(90deg, var(--subtle-fg) 0%, var(--tofi-pill-hover) 50%, var(--subtle-fg) 100%);
+		background-size: 200% 100%;
+		animation: tofi-shimmer 1.4s linear infinite;
+	}
+
+	// ------------------------------------------------------------ views
+
+	.image-view-container {
+		@include tofi-stagger(".image-view-item", 15);
+	}
+
+	.image-view-item {
+		transition:
+			translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+			box-shadow var(--tofi-fast) ease;
+
+		&:hover {
+			translate: 0 -3px;
+			box-shadow: 0 12px 24px -12px rgba(16, 24, 40, 0.2);
+		}
+
+		.image-view-body img {
+			transition: scale var(--tofi-slow) var(--tofi-ease-out);
+		}
+
+		&:hover .image-view-body img {
+			scale: 1.04;
+		}
+	}
+
+	.kanban {
+		@include tofi-stagger(".kanban-column", 8);
+	}
+
+	.kanban .kanban-card-wrapper {
+		animation: tofi-rise var(--tofi-base) var(--tofi-ease-out) backwards;
+	}
+
+	.kanban .kanban-card {
+		transition:
+			translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+			box-shadow var(--tofi-fast) ease;
+
+		&:hover {
+			translate: 0 -2px;
+			box-shadow: 0 10px 20px -12px rgba(16, 24, 40, 0.25);
+		}
+	}
+
+	// card being dragged tilts slightly
+	.kanban .sortable-chosen .kanban-card,
+	.kanban .kanban-card-wrapper.sortable-chosen .kanban-card {
+		rotate: -1.5deg;
+		scale: 1.02;
+		box-shadow: 0 16px 32px -12px rgba(16, 24, 40, 0.3);
+	}
+
+	.fc-theme-standard {
+		animation: tofi-rise var(--tofi-slow) var(--tofi-ease-out) backwards;
+	}
+
+	.fc-daygrid-day {
+		transition: background-color var(--tofi-fast) ease;
+
+		&:hover {
+			background-color: var(--subtle-fg);
+		}
+	}
+
+	.fc-event {
+		transition: translate var(--tofi-fast) var(--tofi-ease-out);
+
+		&:hover {
+			translate: 0 -1px;
+		}
+	}
+
+	.tree .tree-children {
+		animation: tofi-rise var(--tofi-base) var(--tofi-ease-out) backwards;
+	}
+
+	// ------------------------------------------------------------ forms
+
+	// switching tabs fades the new tab in
+	.form-tab-content > .tab-pane.active,
+	.form-tab-content > .tab-pane.show {
+		animation: tofi-rise var(--tofi-base) var(--tofi-ease-out) backwards;
+	}
+
+	.form-tabs-list .nav-link {
+		transition: color var(--tofi-fast) ease;
+	}
+
+	.form-tabs-list .nav-link::after {
+		transition: transform var(--tofi-base) var(--tofi-ease-out);
+	}
+
+	.form-section .section-head.collapsible .collapse-indicator {
+		transition: transform var(--tofi-base) var(--tofi-ease-out);
+	}
+
+	.form-section .section-body {
+		animation: tofi-fade var(--tofi-base) ease-out backwards;
+	}
+
+	.frappe-control .form-control,
+	.frappe-control .input-with-feedback {
+		transition:
+			box-shadow var(--tofi-fast) ease,
+			background-color var(--tofi-fast) ease,
+			border-color var(--tofi-fast) ease;
+	}
+
+	// a required field left empty shakes once when saving fails
+	.frappe-control.has-error .form-control {
+		animation: tofi-shake 360ms ease-in-out 1;
+	}
+
+	input[type="checkbox"]:checked {
+		animation: tofi-pop var(--tofi-fast) var(--tofi-ease-spring);
+	}
+
+	.grid-row-open {
+		animation: tofi-dialog-in var(--tofi-base) var(--tofi-ease-out) backwards;
+	}
+
+	.form-grid .grid-body .rows > .grid-row {
+		animation: tofi-fade var(--tofi-base) ease-out backwards;
+	}
+
+	.timeline-item,
+	.comment-box {
+		animation: tofi-rise var(--tofi-slow) var(--tofi-ease-out) backwards;
+	}
+
+	.form-sidebar .sidebar-section {
+		animation: tofi-fade var(--tofi-slow) ease-out 120ms backwards;
+	}
+
+	// ------------------------------------------------------------ overlays
+
+	// menus grow out of their button
+	.dropdown-menu.show {
+		transform-origin: top;
+		animation: tofi-pop var(--tofi-fast) var(--tofi-ease-out);
+	}
+
+	.dropdown-menu.dropdown-menu-right.show,
+	.dropdown-menu.dropdown-menu-end.show {
+		transform-origin: top right;
+	}
+
+	.dropdown-menu .dropdown-item {
+		transition:
+			background-color var(--tofi-fast) ease,
+			translate var(--tofi-fast) var(--tofi-ease-out);
+
+		&:hover {
+			translate: 2px 0;
+		}
+	}
+
+	.awesomplete > ul:not([hidden]),
+	.popover.show,
+	.filter-popover {
+		transform-origin: top;
+		animation: tofi-pop var(--tofi-fast) var(--tofi-ease-out);
+	}
+
+	// dialogs rise and settle instead of dropping from the top
+	.modal.fade .modal-dialog {
+		transform: none;
+		translate: 0 14px;
+		scale: 0.97;
+		opacity: 0;
+		transition:
+			translate var(--tofi-base) var(--tofi-ease-out),
+			scale var(--tofi-base) var(--tofi-ease-out),
+			opacity var(--tofi-base) ease;
+	}
+
+	.modal.show .modal-dialog {
+		translate: none;
+		scale: none;
+		opacity: 1;
+	}
+
+	.modal-backdrop.fade {
+		transition: opacity var(--tofi-base) ease;
+	}
+
+	.dropdown-notifications:not(.hidden) {
+		animation: tofi-slide-right var(--tofi-base) var(--tofi-ease-out);
+	}
+
+	.dropdown-notifications .notification-item,
+	.dropdown-notifications .recent-item {
+		animation: tofi-rise var(--tofi-base) var(--tofi-ease-out) backwards;
+		transition: background-color var(--tofi-fast) ease;
+	}
+
+	.indicator-pill,
+	.indicator {
+		transition: color var(--tofi-fast) ease;
+	}
+
+	// ------------------------------------------------------------ point of sale
+
+	.point-of-sale-app {
+		.items-container .item-wrapper {
+			transition:
+				translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+				box-shadow var(--tofi-fast) ease;
+
+			&:hover {
+				translate: 0 -3px;
+				box-shadow: 0 12px 24px -12px rgba(16, 24, 40, 0.2);
+			}
+
+			&:active {
+				scale: 0.97;
+			}
+		}
+
+		.cart-items-section .cart-item-wrapper {
+			animation: tofi-slide-right var(--tofi-base) var(--tofi-ease-out) backwards;
+		}
+
+		.checkout-btn,
+		.submit-order-btn {
+			transition:
+				translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out),
+				box-shadow var(--tofi-fast) ease;
+
+			&:hover {
+				translate: 0 -1px;
+				box-shadow: 0 8px 20px -8px rgba(220, 242, 107, 0.8);
+			}
+		}
+
+		.mode-of-payment {
+			transition:
+				border-color var(--tofi-fast) ease,
+				translate var(--tofi-fast) var(--tofi-ease-out),
+			scale var(--tofi-fast) var(--tofi-ease-out),
+			rotate var(--tofi-fast) var(--tofi-ease-out);
+
+			&:hover {
+				translate: 0 -2px;
+			}
+		}
+	}
+}
+
+@keyframes tofi-shake {
+	0%,
+	100% {
+		translate: none;
+	}
+	20% {
+		translate: -5px 0;
+	}
+	40% {
+		translate: 5px 0;
+	}
+	60% {
+		translate: -3px 0;
+	}
+	80% {
+		translate: 3px 0;
+	}
+}
+
+// people who asked for less motion get none of it, including Frappe's own
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 1ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 1ms !important;
+		scroll-behavior: auto !important;
+	}
+}
