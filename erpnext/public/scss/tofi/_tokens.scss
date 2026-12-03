@@ -11,6 +11,7 @@
 	--tofi-ink: #1d1d1f;
 	--tofi-muted: #52525b;
 	--tofi-line: #e4e4e7;
+	--tofi-track: #dcdce1;
 	--tofi-on-lime: #1d1d1f;
 	--tofi-radius-card: 24px;
 	--tofi-radius-pill: 16px;
@@ -30,6 +31,11 @@
 	--primary-color: var(--tofi-ink);
 	--page-head-height: 64px;
 	--list-row-height: 40px;
+
+	// Frappe's light/extra-muted greys are made for white; on the grey panel
+	// they fall below readable contrast, so darken them a step
+	--text-light: #5f5f67;
+	--tofi-extra-muted: #6e6e76;
 }
 
 [data-theme="dark"] {
@@ -42,6 +48,7 @@
 	--tofi-ink: #f4f4f5;
 	--tofi-muted: #a1a1aa;
 	--tofi-line: #2c2c31;
+	--tofi-track: #34343b;
 	--tofi-on-lime: #1d1d1f;
 
 	--bg-color: var(--tofi-panel);
@@ -52,6 +59,13 @@
 	--card-bg: var(--tofi-card);
 	--fg-color: var(--tofi-card);
 	--subtle-fg: #222226;
+	--tofi-extra-muted: #9a9aa3;
+
+	// Frappe's dark greys for secondary text are too dim on the near-black panel
+	--text-muted: #a8a8b0;
+	--text-light: #b4b4bb;
+	--ink-gray-4: #8e8e96;
+	--ink-gray-5: #a1a1aa;
 	--border-color: var(--tofi-line);
 }
 
@@ -68,4 +82,40 @@
 [data-theme="dark"] {
 	--tofi-chart: var(--tofi-lime);
 	--tofi-chart-area: var(--tofi-lime);
+}
+
+.text-extra-muted,
+a.text-extra-muted {
+	color: var(--tofi-extra-muted) !important;
+}
+
+.sidebar-item-suffix .keyboard-shortcut {
+	color: var(--tofi-muted);
+}
+
+// Status colours: Frappe's "blue" and "light blue" statuses (Enabled, To Bill,
+// branch names, info dots) take the Tofi teal so they sit with lime and ink.
+:root,
+[data-theme="light"] {
+	--bg-blue: #e0f2f5;
+	--text-on-blue: #0e7490;
+	--bg-light-blue: #e0f2f5;
+	--text-on-light-blue: #0e7490;
+	--bg-cyan: #e0f2f5;
+	--text-on-cyan: #0e7490;
+}
+
+[data-theme="dark"] {
+	--bg-blue: #0f2f36;
+	--text-on-blue: #67d4e8;
+	--bg-light-blue: #0f2f36;
+	--text-on-light-blue: #67d4e8;
+	--bg-cyan: #0f2f36;
+	--text-on-cyan: #67d4e8;
+}
+
+// Gantt progress: lime under dark labels in light mode, deep olive under light
+// labels in dark mode
+[data-theme="dark"] {
+	--tofi-gantt-progress: #5f7316;
 }

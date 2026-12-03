@@ -83,3 +83,80 @@ input[type="radio"] {
 	background-color: var(--tofi-ink);
 	border-color: var(--tofi-ink);
 }
+
+// chips in Table MultiSelect and MultiSelect pills
+.tb-selected-value.data-pill,
+.data-pill.btn {
+	border-radius: 999px;
+	background-color: var(--tofi-card);
+	border: 1px solid var(--tofi-line);
+	box-shadow: none;
+	padding-inline: 10px 6px;
+
+	.btn-remove {
+		opacity: 0.6;
+	}
+
+	&:hover .btn-remove {
+		opacity: 1;
+	}
+}
+
+// rating stars: ink when chosen, track grey when empty
+.rating {
+	--star-fill: var(--tofi-track);
+
+	.star-hover {
+		--star-fill: var(--tofi-muted);
+	}
+
+	.star-click {
+		--star-fill: var(--tofi-ink);
+	}
+}
+
+// links inside rich text use the brand link colour
+.ql-editor a,
+.ql-editor-view a,
+.frappe-control .like-disabled-input a,
+.markdown-preview a {
+	color: #4f6300;
+	text-decoration-color: rgba(79, 99, 0, 0.4);
+}
+
+[data-theme="dark"] {
+	.ql-editor a,
+	.ql-editor-view a,
+	.markdown-preview a {
+		color: var(--tofi-lime);
+	}
+}
+
+// date picker: other-month days and the year stay readable
+.datepicker {
+	.datepicker--cell.-other-month-,
+	.datepicker--cell.-other-decade- {
+		color: var(--tofi-extra-muted);
+	}
+
+	.datepicker--nav-title i {
+		color: var(--tofi-muted);
+	}
+}
+
+[data-theme="dark"] {
+	// link values inside fields
+	.frappe-control .like-disabled-input a,
+	.frappe-control .control-value a,
+	.form-sidebar a.text-muted {
+		color: var(--tofi-lime);
+	}
+
+	kbd,
+	.keyboard-shortcut kbd {
+		background-color: var(--subtle-fg);
+		color: var(--tofi-ink);
+		border-color: var(--tofi-line);
+		box-shadow: none;
+	}
+}

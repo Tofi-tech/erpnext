@@ -93,6 +93,10 @@ body[data-route^="Workspaces"] {
 		fill: var(--tofi-chart) !important;
 	}
 
+	.dataset-bars rect {
+		rx: 6px;
+	}
+
 	.dataset-line.dataset-0 .line-graph-path {
 		stroke: var(--tofi-chart) !important;
 	}
@@ -108,5 +112,17 @@ body[data-route^="Workspaces"] {
 
 	.legend-dot {
 		background-color: var(--tofi-chart) !important;
+	}
+}
+
+// dashboard view: the first number card is the highlight, like on workspaces
+#page-dashboard-view .widget-group-body > .number-widget-box:first-child,
+body[data-route^="dashboard-view"] .widget-group-body > .number-widget-box:first-child {
+	background: var(--tofi-lime);
+
+	.widget-title,
+	.number,
+	.widget-head {
+		color: var(--tofi-on-lime) !important;
 	}
 }

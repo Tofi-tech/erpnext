@@ -52,10 +52,10 @@ def get_funnel_data(from_date, to_date, company):
 	)[0][0]
 
 	return [
-		{"title": _("Active Leads"), "value": active_leads, "color": "#B03B46"},
-		{"title": _("Opportunities"), "value": opportunities, "color": "#F09C00"},
-		{"title": _("Quotations"), "value": quotations, "color": "#006685"},
-		{"title": _("Converted"), "value": converted, "color": "#00AD65"},
+		{"title": _("Active Leads"), "value": active_leads, "color": "#1D1D1F"},
+		{"title": _("Opportunities"), "value": opportunities, "color": "#4F6300"},
+		{"title": _("Quotations"), "value": quotations, "color": "#8FAE2A"},
+		{"title": _("Converted"), "value": converted, "color": "#DCF26B"},
 	]
 
 

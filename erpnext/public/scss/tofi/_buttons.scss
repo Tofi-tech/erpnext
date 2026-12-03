@@ -45,3 +45,16 @@
 	border: 1px solid var(--tofi-line);
 	box-shadow: none;
 }
+
+// every small standalone button is a pill (Attach, Add row, Preview, Expand, …);
+// joined buttons inside a btn-group keep their shared edges
+.btn.btn-xs:not(.btn-group > .btn):not(.btn-link),
+.btn.btn-sm:not(.btn-group > .btn):not(.btn-link):not(.data-pill) {
+	border-radius: 999px;
+	padding-inline: 12px;
+}
+
+.btn.btn-xs.icon-btn:not(.btn-group > .btn),
+.btn.btn-sm.icon-btn:not(.btn-group > .btn) {
+	padding-inline: 0;
+}

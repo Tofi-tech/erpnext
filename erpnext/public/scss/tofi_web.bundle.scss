@@ -131,3 +131,141 @@ body[data-path="update-password"] {
 		}
 	}
 }
+
+// ---------------------------------------------------------------- website and portal
+// Applies to every public page: portal lists, /me, web forms, update password,
+// message and 404 pages. Colours stay neutral so a Website Theme can still lead;
+// only shapes, buttons, inputs and status pills follow Tofi.
+
+body {
+	--tofi-ink: #1d1d1f;
+	--tofi-lime: #dcf26b;
+	--tofi-line: #e4e4e7;
+
+	.btn-primary {
+		background-color: var(--tofi-ink);
+		border-color: var(--tofi-ink);
+		color: #ffffff;
+		border-radius: 999px;
+		font-weight: 600;
+
+		&:hover,
+		&:focus {
+			background-color: #000000;
+			border-color: #000000;
+		}
+	}
+
+	.btn-default,
+	.btn-secondary {
+		border-radius: 999px;
+	}
+
+	.form-control {
+		border-radius: 10px;
+	}
+
+	.form-control:focus {
+		box-shadow: 0 0 0 2px var(--tofi-lime);
+		border-color: transparent;
+	}
+
+	.indicator-pill {
+		border-radius: 999px;
+		font-weight: 600;
+	}
+
+	// cards: portal boxes, web forms
+	.portal-container,
+	.web-form-container .web-form,
+	.my-account-container,
+	.page-card {
+		border-radius: 24px;
+		border: 0;
+		box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+	}
+
+	.web-form-container .web-form {
+		border: 1px solid var(--tofi-line);
+	}
+
+	// portal sidebar: the current page is a lime pill
+	.sidebar-column .sidebar-items .sidebar-item a,
+	.web-sidebar .sidebar-item a {
+		display: inline-block;
+		padding: 6px 12px;
+		border-radius: 999px;
+		color: var(--tofi-ink);
+	}
+
+	.sidebar-column .sidebar-items .sidebar-item a.active,
+	.web-sidebar .sidebar-item a.active {
+		background: var(--tofi-lime);
+		font-weight: 600;
+	}
+
+	.web-list-item.transaction-list-item {
+		border-radius: 14px;
+		transition: background-color 150ms ease;
+
+		&:hover {
+			background-color: #f7f7f8;
+		}
+	}
+
+	.avatar-frame.standard-image {
+		background-color: #f1fac4;
+		color: var(--tofi-ink);
+	}
+}
+
+// pages that are only a card on a page get the grey app panel behind them
+body[data-path="me"],
+body[data-path="update-password"],
+body[data-path="message"],
+body[data-path="404"],
+body.not-found {
+	background-color: #ecedef;
+}
+
+// message and not-found pages: a clear heading and a pill link home
+body[data-path="message"],
+body[data-path="404"] {
+	.page-card-head h4,
+	.page_content h1,
+	.page_content h2,
+	.page-header h1 {
+		color: var(--tofi-ink);
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	.page_content a.btn,
+	.page_content a[href="/"] {
+		border-radius: 999px;
+	}
+
+	.page_content .details,
+	.page_content .details p,
+	.page_content a.text-muted {
+		color: #52525b !important;
+	}
+
+	.page_content a.text-muted {
+		display: inline-block;
+		margin-top: 8px;
+		padding: 8px 16px;
+		border-radius: 999px;
+		background: #ffffff;
+		font-weight: 600;
+		text-decoration: none;
+	}
+}
+
+[data-theme="dark"] body {
+	.btn-primary {
+		background-color: var(--tofi-lime);
+		border-color: var(--tofi-lime);
+		color: var(--tofi-ink);
+	}
+}

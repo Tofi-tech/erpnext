@@ -132,6 +132,56 @@ body,
 	}
 }
 
+// collapsed sidebar (no .expanded): a slim rail of square icon buttons.
+// Only from tablet width up; on phones Frappe hides the sidebar entirely.
+@media (min-width: 768px) {
+	.body-sidebar-container:not(.expanded) {
+		.body-sidebar-placeholder,
+		.body-sidebar {
+			width: 60px;
+		}
+
+		.body-sidebar {
+			padding: 14px 8px 12px;
+		}
+
+		.body-sidebar .standard-sidebar-item:has(> a.item-anchor) {
+			width: 44px;
+			margin-inline: auto;
+
+			.item-anchor {
+				padding-left: 0;
+				justify-content: center;
+			}
+		}
+
+		.body-sidebar .sidebar-header {
+			padding: 8px 0 14px;
+			justify-content: center;
+		}
+
+		.body-sidebar .collapse-sidebar-link,
+		.body-sidebar .dropdown-navbar-user > .nav-link {
+			justify-content: center;
+			padding: 0;
+		}
+
+		.body-sidebar .dropdown-navbar-user > .nav-link {
+			background: transparent;
+		}
+
+		// only icons in the rail; labels come back when it expands on hover
+		.body-sidebar .sidebar-item-label,
+		.body-sidebar .sidebar-item-suffix,
+		.body-sidebar .sidebar-item-control,
+		.body-sidebar .header-title,
+		.body-sidebar .header-subtitle,
+		.body-sidebar .collapse-sidebar-link .sidebar-item-label {
+			display: none;
+		}
+	}
+}
+
 // ---------------------------------------------------------------- page head
 
 .page-head {
@@ -235,4 +285,41 @@ header.navbar.navbar-container {
 	.std-form-layout > .form-layout > .form-page {
 		border-radius: 20px;
 	}
+}
+
+// breadcrumb links above page titles
+.page-head .breadcrumb-container a,
+a.worksapce-breadcrumb,
+a.workspace-breadcrumb {
+	color: var(--tofi-muted);
+
+	&:hover {
+		color: var(--tofi-ink);
+	}
+}
+
+// ---------------------------------------------------------------- page bodies
+
+// Most desk pages (tools, builders, summaries) put inputs and tables straight into
+// .layout-main-section. On the grey panel those inputs disappear, so the body is a
+// white card by default. Pages that are already made of cards keep the panel.
+.layout-main-section {
+	background-color: var(--tofi-card);
+	border-radius: var(--tofi-radius-card);
+}
+
+body[data-route^="Workspaces"],
+body[data-route^="dashboard-view"],
+body[data-route^="point-of-sale"],
+body[data-route^="print/"],
+body[data-route^="setup-wizard"] {
+	.layout-main-section {
+		background-color: transparent;
+	}
+}
+
+// the print settings column sits on the panel, so its inputs get a white fill
+.layout-side-section .form-control,
+.print-preview-sidebar .form-control {
+	background-color: var(--tofi-card);
 }

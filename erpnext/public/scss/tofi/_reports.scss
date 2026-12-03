@@ -69,3 +69,31 @@
 .footnote-area {
 	color: var(--tofi-muted);
 }
+
+// coloured summary figures (profit, remaining amount) need darker shades to stay
+// readable on white and grey cards
+:root,
+[data-theme="light"] {
+	.summary-value.green,
+	.text-success,
+	.indicator-pill-bg-green {
+		color: #067647 !important;
+	}
+
+	.summary-value.red,
+	.text-danger {
+		color: #b42318 !important;
+	}
+}
+
+[data-theme="dark"] {
+	.summary-value.green,
+	.text-success {
+		color: #47cd89 !important;
+	}
+
+	.summary-value.red,
+	.text-danger {
+		color: #f97066 !important;
+	}
+}

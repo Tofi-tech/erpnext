@@ -22,7 +22,7 @@ add_to_apps_screen = [
 
 develop_version = "17.x.x-develop"
 
-app_include_js = "erpnext.bundle.js"
+app_include_js = ["erpnext.bundle.js", "tofi_theme.bundle.js"]
 # Tofi ERP theme loads after ERPNext's own styles so it can override them.
 app_include_css = ["erpnext.bundle.css", "tofi_theme.bundle.css"]
 web_include_css = ["erpnext-web.bundle.css", "tofi_web.bundle.css"]

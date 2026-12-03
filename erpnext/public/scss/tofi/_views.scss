@@ -62,6 +62,15 @@
 		color: var(--tofi-muted);
 	}
 
+	.fc-col-header-cell-cushion,
+	.fc-daygrid-day-number {
+		color: var(--tofi-ink);
+	}
+
+	.fc-day-other .fc-daygrid-day-number {
+		color: var(--tofi-muted);
+	}
+
 	.fc-day-today {
 		background-color: var(--tofi-lime-soft) !important;
 	}
@@ -160,7 +169,194 @@
 }
 
 .print-preview .print-format,
-.print-format-gutter .print-format {
+.print-format-gutter .print-format,
+.print-preview {
 	border-radius: 16px;
 	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+	border: 0;
+}
+
+// ------------------------------------------------------------------ gantt
+
+.gantt-modern .gantt,
+.gantt-container .gantt {
+	.grid-background,
+	.grid-header,
+	.grid-row {
+		fill: var(--tofi-card);
+	}
+
+	.grid-row:nth-child(even) {
+		fill: var(--tofi-pill);
+	}
+
+	.row-line,
+	.tick {
+		stroke: var(--tofi-line);
+	}
+
+	.today-highlight {
+		fill: var(--tofi-lime-soft);
+		opacity: 1;
+	}
+
+	.arrow {
+		stroke: var(--tofi-muted);
+	}
+
+	.bar,
+	.bar-wrapper .bar {
+		fill: var(--tofi-track);
+		stroke: transparent;
+	}
+
+	.bar-wrapper:hover .bar {
+		fill: var(--tofi-pill-hover);
+		stroke: var(--tofi-line);
+	}
+
+	.bar-progress,
+	.bar-wrapper .bar-progress,
+	.bar-wrapper:hover .bar-progress {
+		fill: var(--tofi-gantt-progress, var(--tofi-lime));
+	}
+
+	.bar-label,
+	.bar-wrapper .bar-label {
+		fill: var(--tofi-ink);
+		font-weight: 500;
+	}
+
+	.bar-label.big {
+		fill: var(--tofi-muted);
+	}
+
+	.bar-wrapper.active .bar {
+		fill: var(--tofi-lime-soft);
+		stroke: var(--tofi-ink);
+	}
+
+	.bar-wrapper.active .bar-progress {
+		fill: var(--tofi-lime);
+	}
+
+	.bar-wrapper.active .bar-label {
+		fill: var(--tofi-on-lime);
+	}
+
+	.handle {
+		fill: var(--tofi-ink);
+	}
+
+	.lower-text,
+	.upper-text {
+		fill: var(--tofi-muted);
+	}
+}
+
+.gantt-container .popup-wrapper {
+	border-radius: 16px;
+	background-color: var(--tofi-ink);
+	box-shadow: var(--shadow-lg);
+
+	.title {
+		color: var(--tofi-panel);
+	}
+}
+
+// Quarter day / Half day / Day / Week / Month / Year as one pill group
+.list-paging-area .btn-group.gantt-view-mode {
+	.btn-view-mode {
+		border: 0 !important;
+		border-radius: 999px !important;
+		background-color: transparent;
+		height: 30px;
+		padding-inline: 12px;
+	}
+
+	.btn-view-mode.btn-info {
+		background-color: var(--tofi-ink);
+		color: var(--tofi-panel);
+	}
+}
+
+// ------------------------------------------------------------------ map view
+
+.leaflet-container {
+	border-radius: var(--tofi-radius-card);
+
+	.leaflet-control-zoom,
+	.leaflet-bar {
+		border: 0;
+		border-radius: 12px;
+		overflow: hidden;
+		box-shadow: var(--shadow-md);
+	}
+
+	.leaflet-control-layers {
+		border: 0;
+		border-radius: 12px;
+		box-shadow: var(--shadow-md);
+	}
+
+	// the stock blue pin becomes the brand ink
+	.leaflet-marker-icon {
+		filter: grayscale(1) brightness(0.35);
+	}
+}
+
+// ------------------------------------------------------------------ setup wizard and slides
+
+.slides-wrapper {
+	border-radius: 28px;
+	border: 0;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+
+	.slide-title,
+	.slides-progress + .slide-wrapper .title {
+		font-weight: 600;
+		letter-spacing: -0.02em;
+	}
+
+	// Next / Complete are the main action: an ink pill, faded while the slide
+	// is still incomplete but always visible
+	.next-btn,
+	.complete-btn {
+		background-color: var(--tofi-ink);
+		border-color: var(--tofi-ink);
+		color: var(--tofi-panel);
+		font-weight: 600;
+		min-width: 88px;
+		border-radius: 999px;
+
+		&:disabled,
+		&.disabled {
+			opacity: 0.35;
+			color: var(--tofi-panel);
+		}
+	}
+
+	.prev-btn {
+		border-radius: 999px;
+	}
+
+	.slides-progress .slide-step.active,
+	.slides-progress .slide-step.completed {
+		background-color: var(--tofi-ink);
+		border-color: var(--tofi-ink);
+	}
+}
+
+[data-theme="dark"] .slides-wrapper {
+	.next-btn,
+	.complete-btn {
+		background-color: var(--tofi-lime);
+		border-color: var(--tofi-lime);
+		color: var(--tofi-on-lime);
+
+		&:disabled,
+		&.disabled {
+			color: var(--tofi-on-lime);
+		}
+	}
 }

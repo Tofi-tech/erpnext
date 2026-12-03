@@ -77,3 +77,25 @@
 .form-section .section-head.collapsible {
 	color: var(--tofi-ink);
 }
+
+// banner above a form ("Submit this document to confirm", workflow hints)
+.form-message {
+	border-radius: 14px;
+	margin: 10px 12px 0;
+	padding: 10px 14px;
+	font-weight: 500;
+
+	&.blue {
+		background: var(--tofi-lime-soft);
+		border-color: transparent;
+		color: var(--tofi-ink);
+	}
+}
+
+// initials shown when a record or user has no picture
+.standard-image:not([style*="background"]),
+.sidebar-standard-image .standard-image {
+	background-color: var(--tofi-lime-soft);
+	color: var(--tofi-ink);
+	font-weight: 600;
+}

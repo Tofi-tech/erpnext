@@ -18,3 +18,51 @@
 		font-weight: 600;
 	}
 }
+
+// keypad keys and the cart summary
+.point-of-sale-app {
+	.numpad-container > .numpad-btn,
+	.numpad-btn {
+		border-radius: 14px;
+	}
+
+	.cart-container .cart-items-section .cart-item-wrapper,
+	.item-details-container,
+	.payment-container .payment-modes .mode-of-payment {
+		border-radius: 14px;
+	}
+
+	.payment-container .payment-modes .mode-of-payment.border-primary {
+		border-color: var(--tofi-ink);
+	}
+
+	.cart-container .checkout-btn,
+	.payment-container .submit-order-btn {
+		height: 44px;
+		font-size: 15px;
+	}
+}
+
+// customer initials and the empty summary panel follow the theme
+.point-of-sale-app {
+	.customer-image.customer-abbr,
+	.customer-abbr,
+	.item-abbr {
+		background-color: var(--tofi-lime-soft);
+		color: var(--tofi-ink);
+	}
+
+	// ERPNext sets this panel with a deep selector, so the theme needs !important
+	.no-summary-placeholder {
+		background-color: var(--tofi-pill) !important;
+		color: var(--tofi-muted) !important;
+		border-radius: var(--tofi-radius-card);
+	}
+}
+
+// Recent orders: the date under each total used a fixed grey that was too
+// faint on the white card
+.point-of-sale-app .invoice-wrapper > .invoice-total-date > .invoice-date,
+.point-of-sale-app .invoice-wrapper > .invoice-name-date > .invoice-date {
+	color: var(--text-muted);
+}
